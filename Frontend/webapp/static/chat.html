@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulation — Tribunal Hearing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <h1 class="logo">Tribunal Hearing</h1>
+        <p class="tagline">Mental health tribunal simulation. Send a message to begin; when the patient is due to speak, type their response.</p>
+      </div>
+    </header>
+    <main class="main">
+      <aside class="speaker-panel" aria-label="Who is speaking">
+        <div id="speaker-chair" class="speaker-box" data-role="tribunal_chair">
+          <img id="speaker-chair-img" class="speaker-avatar" src="" alt="" aria-hidden="true" />
+          <span class="speaker-box-label">Tribunal Chair</span>
+          <div class="speaker-box-state">
+            <span class="speaker-thinking" aria-live="polite"></span>
+            <div class="speaker-spectrum" aria-hidden="true">
+              <span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span>
+            </div>
+          </div>
+        </div>
+        <div id="speaker-psych" class="speaker-box" data-role="psychiatrist">
+          <img id="speaker-psych-img" class="speaker-avatar" src="" alt="" aria-hidden="true" />
+          <span class="speaker-box-label">Psychiatrist</span>
+          <div class="speaker-box-state">
+            <span class="speaker-thinking" aria-live="polite"></span>
+            <div class="speaker-spectrum" aria-hidden="true">
+              <span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div class="chat-card">
+        <div id="chat" class="chat" role="log" aria-live="polite"></div>
+        <div class="input-row">
+          <textarea id="input" placeholder="Type your message…" rows="2" disabled></textarea>
+          <button id="send" type="button" disabled aria-label="Send message">
+            <span class="btn-text">Send</span>
+            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+          </button>
+        </div>
+        <div id="status" class="status" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

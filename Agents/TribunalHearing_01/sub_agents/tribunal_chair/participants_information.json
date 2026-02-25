@@ -1,0 +1,16 @@
+{
+  "tribunal_chair": {
+    "name": "Dr. Sarah Chen",
+    "role": "Tribunal Chairperson",
+    "credentials": "Psychiatrist, 15 years experience"
+  },
+  "psychiatrist": {
+    "name": "Dr. Michael Roberts",
+    "role": "Treating Psychiatrist",
+    "facility": "St. Mary's Mental Health Unit"
+  },
+  "patient_representative": {
+    "name": "Carlo Rossi",
+    "role": "Patient Advocate"
+  }
+}

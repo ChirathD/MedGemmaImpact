@@ -1,0 +1,400 @@
+/* Chat page */
+.app {
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 1.5rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  flex-shrink: 0;
+  margin-bottom: 1.25rem;
+}
+
+.header-inner {
+  padding: 0 0.25rem;
+}
+
+.logo {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #5c2d45;
+}
+
+.tagline {
+  margin: 0.4rem 0 0;
+  font-size: 0.8125rem;
+  color: #6d5c62;
+}
+
+.main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.speaker-panel {
+  flex-shrink: 0;
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.speaker-box {
+  background: #fff;
+  border: 1px solid #e4d8dc;
+  border-radius: 12px;
+  padding: 0.75rem;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(92, 45, 69, 0.06);
+}
+
+.speaker-box.talking {
+  border-color: #ad1457;
+  box-shadow: 0 0 0 1px rgba(173, 20, 87, 0.25);
+}
+
+.speaker-box.thinking {
+  border-color: #c2185b;
+  box-shadow: 0 0 0 1px rgba(194, 24, 91, 0.2);
+}
+
+.speaker-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 0.25rem;
+  border: 2px solid #e4d8dc;
+}
+
+.speaker-avatar[src=""] {
+  display: none;
+}
+
+.speaker-box-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6d5c62;
+  text-align: center;
+}
+
+.speaker-box.talking .speaker-box-label {
+  color: #ad1457;
+}
+
+.speaker-box-state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+}
+
+.speaker-thinking {
+  font-size: 0.8125rem;
+  color: #c2185b;
+  display: none;
+}
+
+.speaker-box.thinking .speaker-thinking {
+  display: block;
+}
+
+.speaker-box.thinking .speaker-spectrum {
+  display: none;
+}
+
+.speaker-spectrum {
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 24px;
+}
+
+.speaker-box.talking .speaker-spectrum {
+  display: flex;
+}
+
+.spectrum-bar {
+  display: inline-block;
+  width: 4px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(to top, #ad1457, #e91e63);
+  animation: spectrum 0.6s ease-in-out infinite;
+}
+
+.spectrum-bar:nth-child(1) { animation-delay: 0s; }
+.spectrum-bar:nth-child(2) { animation-delay: 0.08s; }
+.spectrum-bar:nth-child(3) { animation-delay: 0.16s; }
+.spectrum-bar:nth-child(4) { animation-delay: 0.24s; }
+.spectrum-bar:nth-child(5) { animation-delay: 0.32s; }
+.spectrum-bar:nth-child(6) { animation-delay: 0.4s; }
+.spectrum-bar:nth-child(7) { animation-delay: 0.48s; }
+
+@keyframes spectrum {
+  0%, 100% { height: 6px; opacity: 0.7; }
+  50% { height: 20px; opacity: 1; }
+}
+
+.chat-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff;
+  border: 1px solid #e4d8dc;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(92, 45, 69, 0.08);
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .main {
+    flex-direction: column;
+  }
+  .speaker-panel {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+  }
+  .speaker-box {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  min-height: 300px;
+  max-height: 58vh;
+  scroll-behavior: smooth;
+}
+
+.chat::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat::-webkit-scrollbar-thumb {
+  background: #d4c4cc;
+  border-radius: 3px;
+}
+
+.message {
+  margin-bottom: 1rem;
+  max-width: 70%;
+  animation: messageIn 0.25s ease-out;
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message.user {
+  margin-left: auto;
+}
+
+.message .speaker {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6d5c62;
+  margin-bottom: 0.35rem;
+}
+
+.message.user .speaker {
+  color: #ad1457;
+}
+
+.message.tribunal_chair .speaker { color: #5c2d45; }
+.message.psychiatrist .speaker { color: #880e4f; }
+.message.patient .speaker { color: #ad1457; }
+
+.message .bubble {
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.message.user .bubble {
+  background: linear-gradient(135deg, #ad1457 0%, #880e4f 100%);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 2px 8px rgba(136, 14, 79, 0.2);
+}
+
+.message.agent .bubble {
+  background: #faf7f8;
+  border: 1px solid #e4d8dc;
+  color: #2d2428;
+  border-bottom-left-radius: 4px;
+}
+
+.message .text {
+  white-space: pre-wrap;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #e4d8dc;
+  background: #faf7f8;
+}
+
+#input {
+  flex: 1;
+  min-height: 44px;
+  max-height: 120px;
+  resize: none;
+  padding: 0.65rem 1rem;
+  border: 1px solid #e4d8dc;
+  border-radius: 12px;
+  background: #fff;
+  color: #2d2428;
+  font: inherit;
+  font-size: 0.9375rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+#input::placeholder {
+  color: #8d7d83;
+}
+
+#input:focus {
+  outline: none;
+  border-color: #ad1457;
+  box-shadow: 0 0 0 2px rgba(173, 20, 87, 0.15);
+}
+
+#input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  min-width: 100px;
+  height: 44px;
+  padding: 0 1.1rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ad1457 0%, #880e4f 100%);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 2px 10px rgba(136, 14, 79, 0.25);
+}
+
+#send:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(173, 20, 87, 0.35);
+}
+
+#send:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+#send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-icon {
+  display: none;
+}
+
+@media (max-width: 380px) {
+  #send .btn-text { display: none; }
+  #send .btn-icon { display: block; }
+}
+
+.status {
+  padding: 0.5rem 1.25rem 0.75rem;
+  font-size: 0.8125rem;
+  color: #6d5c62;
+  min-height: 1.5em;
+  border-top: 1px solid #e4d8dc;
+}
+
+.status.busy {
+  color: #c2185b;
+}
+
+.status.busy::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1s ease-in-out infinite;
+  vertical-align: 0.15em;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.status.error {
+  color: #b71c1c;
+}
+
+.chat:empty::before {
+  content: "No messages yet. Type below and press Send to start the hearing.";
+  display: block;
+  padding: 1.5rem 0;
+  font-size: 0.875rem;
+  color: #8d7d83;
+  text-align: center;
+  line-height: 1.5;
+}

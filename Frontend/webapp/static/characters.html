@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Characters — Tribunal Hearing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="characters.css">
+</head>
+<body>
+  <div class="page characters-page">
+    <div class="pattern-blobs" aria-hidden="true">
+      <img class="pattern-blob pattern-blob-top" src="https://www.health.vic.gov.au/img/header-pattern-shape.png" alt="" />
+      <img class="pattern-blob pattern-blob-bottom" src="https://www.health.vic.gov.au/img/header-pattern-bottom.png" alt="" />
+    </div>
+    <div class="characters-content">
+      <a href="/" class="back-link">← Back</a>
+      <header class="characters-header">
+        <h1 class="characters-title">Customize Your Simulation Experience</h1>
+        <p class="characters-sub">Choose one Tribunal Chair and one Psychiatrist to begin the simulation.</p>
+      </header>
+
+      <section class="characters-section" aria-labelledby="chair-heading">
+        <h2 id="chair-heading" class="section-heading">
+          <span class="section-icon" aria-hidden="true">⚖</span>
+          Tribunal Chair
+        </h2>
+        <div class="characters-row" data-role="tribunal_chair">
+          <div class="character-card" role="button" tabindex="0" data-id="chair-1" data-name="Arthur Sterling" data-video="https://wezdottyiobbukhfvrfx.supabase.co/storage/v1/object/public/ColorPickerAssests/Arthur_Sterling%20.mp4">
+            <video class="character-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="character-name">Arthur Sterling</span>
+            <span class="character-desc">Experienced in mental health law</span>
+          </div>
+          <div class="character-card" role="button" tabindex="0" data-id="chair-2" data-name="Rajesh Gupta" data-video="https://wezdottyiobbukhfvrfx.supabase.co/storage/v1/object/public/ColorPickerAssests/Rajesh_Gupta.mp4">
+            <video class="character-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="character-name">Rajesh Gupta</span>
+            <span class="character-desc">Balanced and procedural</span>
+          </div>
+          <div class="character-card" role="button" tabindex="0" data-id="chair-3" data-name="Amara Okafor" data-video="https://wezdottyiobbukhfvrfx.supabase.co/storage/v1/object/public/ColorPickerAssests/Amara_Okafor.mp4">
+            <video class="character-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="character-name">Amara Okafor</span>
+            <span class="character-desc">Patient-focused approach</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="characters-section" aria-labelledby="psych-heading">
+        <h2 id="psych-heading" class="section-heading">
+          <span class="section-icon" aria-hidden="true">🩺</span>
+          Psychiatrist
+        </h2>
+        <div class="characters-row" data-role="psychiatrist">
+          <div class="character-card" role="button" tabindex="0" data-id="psych-1" data-name="Dr. Emily Clarke" data-video="https://wezdottyiobbukhfvrfx.supabase.co/storage/v1/object/public/ColorPickerAssests/Dr_Emily_Clarke.mp4">
+            <video class="character-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="character-name">Dr. Emily Clarke</span>
+            <span class="character-desc">Consultant psychiatrist</span>
+          </div>
+          <div class="character-card" role="button" tabindex="0" data-id="psych-2" data-name="Dr. Priya Sharma" data-video="https://wezdottyiobbukhfvrfx.supabase.co/storage/v1/object/public/ColorPickerAssests/Dr_Priya_Sharma.mp4">
+            <video class="character-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="character-name">Dr. Priya Sharma</span>
+            <span class="character-desc">Specialist in community care</span>
+          </div>
+          <div class="character-card" role="button" tabindex="0" data-id="psych-3" data-name="Dr. Simon Thorne" data-video="https://wezdottyiobbukhfvrfx.supabase.co/storage/v1/object/public/ColorPickerAssests/Dr_Simon_Thorne.mp4">
+            <video class="character-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="character-name">Dr. Simon Thorne</span>
+            <span class="character-desc">Forensic and risk assessment</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="characters-actions">
+        <button type="button" id="start-btn" class="btn btn-primary btn-start" disabled>
+          Start simulation
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="characters.js"></script>
+</body>
+</html>

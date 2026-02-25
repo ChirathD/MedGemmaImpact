@@ -1,0 +1,115 @@
+{
+  "patient_details": {
+    "name": "Carlo Rossi",
+    "gender": "Male",
+    "age": 32
+  },
+  "report_type": "Hypothetical Patient History Report",
+  "setting": {
+    "facility": "Northern Hospital",
+    "context": "Mental Health Tribunal Hearing (educational, fictional)"
+  },
+  "presenting_issue": {
+    "summary": "Review of ongoing need for compulsory psychiatric treatment under a Treatment Order.",
+    "patient_perspective": {
+      "insight": "Does not agree he has a mental illness.",
+      "current_view_on_treatment": "Taking long-acting injectable medication but wishes to discontinue due to side effects.",
+      "reported_side_effects": [
+        "Fatigue",
+        "Weight gain",
+        "Reduced concentration"
+      ],
+      "personal_goals": [
+        "Enroll in and complete a horticulture course",
+        "Maintain focus and physical energy"
+      ]
+    }
+  },
+  "psychiatric_history": {
+    "primary_diagnosis": "Psychotic disorder (working diagnosis)",
+    "course_of_illness": "Episodic with relapse following medication discontinuation.",
+    "notable_episodes": [
+      {
+        "year": 2016,
+        "description": "Discontinued medication voluntarily; developed paranoia, social withdrawal, and significant weight loss; required hospital admission."
+      },
+      {
+        "year": 2017,
+        "description": "Stopped treatment; believed he was protecting his mother from harm; isolated himself for prolonged periods."
+      },
+      {
+        "year": 2019,
+        "description": "Stable on medication; engaged in gardening and community activities; improved mood and functioning."
+      },
+      {
+        "year": 2026,
+        "description": "Recent relapse prior to admission with belief that bikie gangs were poisoning food and water; symptoms improved after resuming medication."
+      }
+    ]
+  },
+  "treatment_history": {
+    "current_treatment": {
+      "medication": "Long-acting injectable antipsychotic",
+      "adherence": "Currently compliant under Treatment Order",
+      "response": "Reduction in psychotic symptoms; ongoing concerns about side effects"
+    },
+    "past_treatment_patterns": {
+      "voluntary_engagement": "Engaged initially but discontinued medication within approximately 12 months on multiple occasions.",
+      "relapse_pattern": "Relapse typically occurs within months of stopping medication."
+    }
+  },
+  "risk_and_harm_history": {
+    "identified_risks_without_treatment": [
+      "Psychotic relapse",
+      "Self-neglect (e.g., weight loss)",
+      "Social withdrawal and isolation",
+      "Increased family conflict"
+    ],
+    "protective_factors": [
+      "Supportive mother",
+      "Engagement with treating team when unwell",
+      "Clear vocational interests (horticulture)"
+    ]
+  },
+  "social_and_functional_history": {
+    "living_situation": "Lives with or closely supported by mother",
+    "family_support": [
+      "Mother (primary support)",
+      "Family friend (Rob)"
+    ],
+    "occupation_and_interests": [
+      "Gardening",
+      "Community garden participation",
+      "Aspiration to study horticulture"
+    ],
+    "functioning_when_well": "Independent in daily activities, socially engaged, productive in gardening."
+  },
+  "mental_state_overview": {
+    "current_state": {
+      "mood": "Neutral",
+      "thought_content": "No current persecutory delusions reported while on medication",
+      "insight": "Limited insight into illness; partial insight into need for monitoring"
+    }
+  },
+  "tribunal_considerations": {
+    "legal_criteria_summary": {
+      "criterion_a": "Evidence of mental illness with psychotic features.",
+      "criterion_b": "Without treatment, illness has previously resulted in serious deterioration and harm.",
+      "criterion_c": "Effective treatment is available and can be tailored to patient goals.",
+      "criterion_d": "Past voluntary treatment attempts have not sustained recovery; a Treatment Order provides a safety net."
+    },
+    "least_restrictive_option": {
+      "proposed_duration": "12 weeks",
+      "support_plan": [
+        "Medication dose review to reduce side effects",
+        "Dietitian input for weight management",
+        "Weekly case manager reviews",
+        "Treatment goals aligned with horticulture study"
+      ]
+    }
+  },
+  "educational_note": {
+    "purpose": "This report is fictional and created for educational purposes to illustrate how patient history may be presented in a Mental Health Tribunal context.",
+    "clinical_disclaimer": "Not a real patient record and not intended for clinical or legal use."
+  }
+}

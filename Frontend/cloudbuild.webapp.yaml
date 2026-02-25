@@ -1,0 +1,33 @@
+# Cloud Build: build Tribunal Hearing webapp image and deploy to Cloud Run.
+# Run from MedGemma root: gcloud builds submit --config=cloudbuild.webapp.yaml .
+# After first deploy, set Supabase key: gcloud run services update tribunal-webapp --region asia-southeast1 --set-env-vars "SUPABASE_SERVICE_ROLE_KEY=..."
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-f'
+      - 'Dockerfile.webapp'
+      - '-t'
+      - 'asia-southeast1-docker.pkg.dev/smart-iskole/cloud-run-source-deploy/tribunal-webapp:latest'
+      - '.'
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'asia-southeast1-docker.pkg.dev/smart-iskole/cloud-run-source-deploy/tribunal-webapp:latest'
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'tribunal-webapp'
+      - '--image'
+      - 'asia-southeast1-docker.pkg.dev/smart-iskole/cloud-run-source-deploy/tribunal-webapp:latest'
+      - '--region'
+      - 'asia-southeast1'
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated'
+      - '--set-env-vars'
+      - 'AGENT_APP_URL=https://tribunal-hearing-01-582312997189.asia-southeast1.run.app'
+options:
+  logging: CLOUD_LOGGING_ONLY
