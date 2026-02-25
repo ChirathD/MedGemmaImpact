@@ -33,7 +33,7 @@ This cycle repeats turn by turn until the Coordinator determines that **terminat
 
 ### Architecture
 
-![TribunalPrep architecture: Coordinator (Gemini 3.1), Next Speaker state memory, parallel Tribunal Chair (Gemini 3.1), Psychiatrist (MedGemma 1.5 4B), and Patient agents; Final Response and If Patient loop](assets/Architecture.png)
+![TribunalPrep architecture: Coordinator (Gemini 3.1), Next Speaker state memory, parallel Tribunal Chair (Gemini 3.1), Psychiatrist (MedGemma 1.5 4B), and Patient agents; Final Response and If Patient loop](src/Architecture.drawio.png)
 
 ### Technical feasibility
 
